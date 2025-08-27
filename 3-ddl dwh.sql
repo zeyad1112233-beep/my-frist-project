@@ -1,0 +1,30 @@
+USE master;
+
+
+
+IF EXISTS (SELECT 1 FROM sys.databases WHERE name = 'BikeStores_DWH')
+BEGIN
+    ALTER DATABASE BikeStores_DWH SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE BikeStores_DWH;
+END
+
+
+CREATE DATABASE BikeStores_DWH;
+GO
+
+USE BikeStores_DWH;
+GO
+
+
+CREATE SCHEMA bronze;
+GO
+
+CREATE SCHEMA silver;
+GO
+
+CREATE SCHEMA gold;
+GO
+
+
+
+
